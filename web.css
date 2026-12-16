@@ -110,3 +110,13 @@ html[data-bold="true"] body, html[data-bold="true"] body * { font-weight: 700 !i
 [data-theme="dark"] .bottom-nav-item[aria-current="page"], [data-theme="dark"] .settings-card [aria-pressed="true"] { background: #c4e2dc; color: #172723; border-color: #c4e2dc; }
 [data-theme="dark"] .bottom-nav-item:hover { background: #354755; color: #f1f5f8; }
 @media (max-width: 380px) { .size-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.language-setting { display: grid; gap: 10px; text-align: left; line-height: 1.6; }
+.brand { flex-wrap: wrap; }
+.brand-name-zh { font-size: 1.125rem; letter-spacing: .04em; }
+.role-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.role-heading .role-icon, .role-heading h3 { margin: 0; }
+.role-heading .role-icon { flex-shrink: 0; }
+.role-heading h3 { overflow-wrap: anywhere; }
+.language-select { width: 100%; min-height: 48px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font: inherit; }
+.entry-language { margin-bottom: 18px; }
+[data-theme="dark"] .language-select { background: #18222c; color: var(--ink); }
