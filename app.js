@@ -153,8 +153,6 @@ document.querySelectorAll('[data-view]').forEach(button => { button.onclick = ()
 document.querySelector('#personalAccount').onclick = openAccount;
 document.querySelector('#personalProfile').onclick = openProfile;
 document.querySelector('#personalAccess').onclick = openAdvancedProfile;
-document.querySelector('#personalPrivacy').onclick = openPrivacy;
-document.querySelector('#personalPlan').onclick = () => document.querySelector('#planBtn').click();
 const accountBack = document.createElement('button');
 accountBack.type = 'button';
 accountBack.className = 'outline-button';
