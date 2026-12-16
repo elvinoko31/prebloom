@@ -1,0 +1,11 @@
+{
+  "name": "PreBloom｜頂更情人",
+  "short_name": "PreBloom",
+  "description": "一個陪你整理情緒、重新認識自己嘅空間。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf3",
+  "theme_color": "#fffaf3",
+  "lang": "zh-HK",
+  "categories": ["health", "lifestyle"]
+}

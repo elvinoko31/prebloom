@@ -1,0 +1,16 @@
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-size: 16px; }
+.web-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+.web-nav a, .web-nav button { color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; font: inherit; cursor: pointer; }
+.web-nav a:hover, .web-nav button:hover { background: #edf7f6; }
+:focus-visible { outline: 3px solid #508194; outline-offset: 4px; }
+.modal-card { max-height: calc(100dvh - 36px); overflow-y: auto; }
+.modal-actions, .topbar-actions { flex-wrap: wrap; }
+.modal-card label.hidden { display: none; }
+.toast { z-index: 20; max-width: calc(100vw - 32px); }
+.chat-input input { min-width: 0; }
+.task-text { min-width: 0; overflow-wrap: anywhere; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+@media (min-width: 900px) { .chat-overlay { align-items: center; } .chat-window { border-radius: 26px; width: min(820px, 100%); } }
+@media (max-width: 700px) { .topbar { flex-wrap: wrap; gap: 16px; } .topbar-actions { gap: 4px; } .web-nav { display: grid; grid-template-columns: 1fr 1fr; } .web-nav a, .web-nav button { text-align: center; padding: 12px 8px; } .chat-overlay { padding: 0; } .chat-window { height: 100dvh; border-radius: 0; } .modal-card { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
