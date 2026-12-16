@@ -49,7 +49,7 @@ if(!localStorage.getItem('prebloom-alpha-account')){openAccount()}else{const sav
 function openPrivacy(){const p=JSON.parse(localStorage.getItem('prebloom-alpha-privacy')||'{}');document.querySelector('#privacyMemory').checked=p.memory!==false;document.querySelector('#privacyAnalytics').checked=p.analytics===true;document.querySelector('#privacySync').checked=p.sync===true;privacyModal.classList.add('open');privacyModal.setAttribute('aria-hidden','false')}
 function closePrivacy(){privacyModal.classList.remove('open');privacyModal.setAttribute('aria-hidden','true')}
 document.querySelector('#privacyBtn').onclick=openPrivacy;
-document.querySelector('#webSettings').onclick=openPrivacy;
+document.querySelector('#webSettings').onclick=()=>showView('personal');
 document.querySelector('#closePrivacy').onclick=closePrivacy;
 document.querySelector('#manageAccount').onclick=()=>{closePrivacy();openAccount()};
 const passwordModal=document.querySelector('#passwordModal');
@@ -138,4 +138,27 @@ document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{plan=b.datase
 document.querySelector('#closeReminderModal').onclick=()=>{document.querySelector('#reminderModal').classList.remove('open');document.querySelector('#reminderModal').setAttribute('aria-hidden','true')};
 document.querySelector('#cancelReminder').onclick=()=>document.querySelector('#closeReminderModal').click();
 document.querySelector('#saveReminder').onclick=()=>{const i=Number(document.querySelector('#reminderModal').dataset.taskIndex);tasks[i].reminder={channel:document.querySelector('#reminderChannel').value,tone:document.querySelector('#reminderTone').value,time:document.querySelector('#reminderTime').value};persist();document.querySelector('#closeReminderModal').click();notify('提醒設定已保存')};
+function showView(name) {
+  if (!['home', 'preferences', 'personal'].includes(name)) return;
+  document.querySelectorAll('.app-view').forEach(view => { view.hidden = view.id !== `${name}View`; });
+  document.querySelectorAll('[data-view]').forEach(button => {
+    if (button.dataset.view === name) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const title = document.querySelector(`#${name}View h1`);
+  if (title) { title.setAttribute('tabindex', '-1'); title.focus({ preventScroll: true }); }
+}
+document.querySelectorAll('[data-view]').forEach(button => { button.onclick = () => showView(button.dataset.view); });
+document.querySelector('#personalAccount').onclick = openAccount;
+document.querySelector('#personalProfile').onclick = openProfile;
+document.querySelector('#personalAccess').onclick = openAdvancedProfile;
+document.querySelector('#personalPrivacy').onclick = openPrivacy;
+document.querySelector('#personalPlan').onclick = () => document.querySelector('#planBtn').click();
+const accountBack = document.createElement('button');
+accountBack.type = 'button';
+accountBack.className = 'outline-button';
+accountBack.textContent = '返回個人中心';
+accountBack.onclick = () => { closeAccount(); showView('personal'); };
+document.querySelector('#accountManage').appendChild(accountBack);
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PreBloom｜頂更情人 · Web App</title>
-    <script src="theme.js"></script>
+    <script src="theme.js?v=7"></script>
     <meta name="description" content="溫柔陪伴你整理情緒、重新認識自己，按自己嘅步伐重新出發。" />
     <link rel="canonical" href="https://prebloom.okohealing.com/" />
     <meta property="og:type" content="website" />
@@ -23,24 +23,25 @@
     <meta name="twitter:title" content="PreBloom｜頂更情人" />
     <meta name="twitter:description" content="溫柔陪伴你整理情緒、重新認識自己，按自己嘅步伐重新出發。" />
     <meta name="twitter:image" content="https://prebloom.okohealing.com/prebloom-logo.png?v=1" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="chat.css" />
-    <link rel="stylesheet" href="web.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="chat.css?v=7" />
+    <link rel="stylesheet" href="web.css?v=7" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/png" href="prebloom-logo.png" />
     <link rel="apple-touch-icon" href="prebloom-logo.png" />
     <meta name="theme-color" content="#fffaf3" />
-    <script src="app.js" defer></script>
+    <script src="app.js?v=7" defer></script>
   </head>
   <body>
     <div class="modal-overlay" id="welcomeModal" aria-hidden="true"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="section-heading"><div><p class="eyebrow">Welcome to PreBloom</p><h2 id="welcomeTitle">開始之前，先了解三件事</h2></div></div><div class="notice-box"><p><strong>1. PreBloom 係 AI 陪伴工具</strong><br />佢唔係真人、醫生、心理治療師，亦唔會取代真實人際關係或專業支援。</p><p><strong>2. 對話記錄會點處理</strong><br />Personal Alpha 會保存在你嘅瀏覽器本地。正式版本會另行清楚說明保存、分析、刪除及訓練用途。</p><p><strong>3. 危機情況</strong><br />如果你有即時危險，請聯絡當地緊急服務、可信任嘅人或 PreBloom 認證支援資源。</p></div><label class="check-line"><input type="checkbox" id="welcomeAgree" /> 我明白以上定位及安全界線</label><div class="modal-actions"><button class="primary-button" id="welcomeContinue" disabled>開始使用</button></div></section></div>
     <main class="app-shell">
       <header class="topbar">
         <div class="brand"><img class="brand-logo" src="prebloom-logo.png" width="56" height="56" alt="PreBloom 蓮花花苞標誌" /><span>PreBloom</span></div>
-        <div class="topbar-actions"><button class="outline-button" id="themeToggle" type="button" aria-pressed="false">黑夜模式</button><button class="plan-badge" id="planBtn">Basic｜基本版</button><button class="ghost-button" id="accountBtn">註冊／登入</button><button class="ghost-button" id="privacyBtn">私隱設定</button></div>
+        <div class="topbar-actions"><button class="plan-badge" id="planBtn">Basic｜基本版</button><button class="ghost-button" id="accountBtn">註冊／登入</button><button class="ghost-button" id="privacyBtn">私隱設定</button></div>
       </header>
 
-      <nav class="web-nav" aria-label="主要導覽">
+      <div id="homeView" class="app-view">
+      <nav class="web-nav" aria-label="首頁捷徑">
         <a href="#companions">我嘅陪伴</a>
         <a href="#next-steps">我嘅下一步</a>
         <a href="#discovery">自我了解</a>
@@ -69,7 +70,33 @@
       </section>
 
       <section class="safety panel"><div><p class="eyebrow">Safety & support</p><h2>需要支援？</h2><p class="muted">PreBloom 認證資源會喺你需要時提供下一步方向。</p></div><button class="primary-button" id="safetyBtn">查看安全支援</button></section>
+      </div>
+
+      <section id="preferencesView" class="app-view" hidden aria-labelledby="preferencesTitle">
+        <p class="eyebrow">Make yourself comfortable</p>
+        <h1 id="preferencesTitle" tabindex="-1">偏好設定</h1>
+        <p class="muted">揀一個睇得舒服嘅介面。變更會即時生效，並保存喺呢個瀏覽器。</p>
+        <div class="settings-card panel">
+          <div class="setting-row"><div><h2 id="darkModeLabel">黑夜模式</h2><p class="muted" id="darkModeHint">深色背景配淺色文字</p></div><button class="outline-button" id="themeToggle" type="button" aria-pressed="false" aria-describedby="darkModeHint">黑夜模式</button></div>
+          <fieldset class="font-options"><legend>字體大小</legend><div class="size-options"><button type="button" class="outline-button" data-font-size="small" aria-pressed="false">小</button><button type="button" class="outline-button" data-font-size="medium" aria-pressed="true">中</button><button type="button" class="outline-button" data-font-size="large" aria-pressed="false">大</button><button type="button" class="outline-button" data-font-size="extra-large" aria-pressed="false">特大</button></div></fieldset>
+          <div class="setting-row"><div><h2 id="boldTextLabel">粗體文字</h2><p class="muted" id="boldTextHint">加粗介面同對話文字</p></div><button class="outline-button" id="boldTextToggle" type="button" aria-pressed="false" aria-describedby="boldTextHint">粗體文字：關</button></div>
+          <div class="reading-preview"><p class="eyebrow">文字預覽</p><p>慢慢嚟，按你舒服嘅步伐重新出發。</p><small class="muted">首頁、聊天室同表單都會跟隨呢度嘅設定。</small></div>
+          <p class="muted" id="appearanceStatus" role="status" aria-live="polite">設定會自動保存。</p>
+        </div>
+      </section>
+
+      <section id="personalView" class="app-view" hidden aria-labelledby="personalTitle">
+        <p class="eyebrow">Your own space</p><h1 id="personalTitle" tabindex="-1">個人中心</h1>
+        <p class="muted">管理你嘅帳戶、個人化資料同私隱選擇。</p>
+        <div class="settings-card panel personal-links"><button class="outline-button" type="button" id="personalAccount">帳戶與登入方式</button><button class="outline-button" type="button" id="personalProfile">個人化資料</button><button class="outline-button" type="button" id="personalAccess">進階個人化與支援需要</button><button class="outline-button" type="button" id="personalPrivacy">私隱與資料管理</button><button class="outline-button" type="button" id="personalPlan">會員方案</button></div>
+      </section>
     </main>
+
+    <nav class="bottom-nav" aria-label="主要導覽">
+      <button type="button" class="bottom-nav-item" data-view="home" aria-current="page" aria-controls="homeView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg><span>首頁</span></button>
+      <button type="button" class="bottom-nav-item" data-view="preferences" aria-controls="preferencesView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.2-2.5H18a3 3 0 0 0 3-3C21 7.2 17 3 12 3Z"/><circle cx="7.5" cy="11" r=".7"/><circle cx="10" cy="7.5" r=".7"/><circle cx="14.5" cy="7.5" r=".7"/><circle cx="17" cy="11" r=".7"/></svg><span>偏好設定</span></button>
+      <button type="button" class="bottom-nav-item" data-view="personal" aria-controls="personalView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>個人中心</span></button>
+    </nav>
 
     <button class="help-fab" id="helpBtn" aria-label="協助及意見">?</button>
     <div class="chat-overlay" id="chatOverlay" aria-hidden="true"><section class="chat-window" role="dialog" aria-modal="true"><header class="chat-header"><button class="ghost-button" id="closeChat">← 返回</button><div><strong id="chatTitle">聊天室</strong><small id="chatSubtitle">PreBloom 角色</small></div></header><div class="chat-messages" id="chatMessages"></div><div class="chat-actions"><button class="outline-button" id="addChatTask">＋ 加入下一步</button><button class="outline-button" id="saveChatMemory">保存記憶</button></div><form class="chat-input" id="chatForm"><input id="chatInput" placeholder="慢慢講，你想分享咩？" autocomplete="off" /><button class="primary-button">發送</button></form></section></div>
