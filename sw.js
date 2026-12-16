@@ -1,5 +1,5 @@
-const CACHE_NAME='prebloom-web-v5';
-const CORE_FILES=['./','./index.html','./styles.css','./chat.css','./web.css','./app.js','./theme.js','./manifest.webmanifest','./prebloom-logo.png'];
+const CACHE_NAME='prebloom-web-v6';
+const CORE_FILES=['./','./index.html','./styles.css','./chat.css','./web.css?v=6','./app.js','./theme.js','./manifest.webmanifest','./prebloom-logo.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE_FILES))));
 self.addEventListener('activate', event => {
   event.waitUntil(self.clients.claim());
