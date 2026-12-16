@@ -366,4 +366,6 @@ Bloom Map 自我探索|Bloom Map self-reflection|Bloom Map 自我探索|Réflexi
 {plan} 目前最多可建立 {count} 個自訂角色；升級後可建立更多|{plan} allows {count} custom companions. Upgrade to create more.|{plan} 最多可創建 {count} 個自定義角色，升級后可增加。|{plan} permet {count} compagnons personnalisés. Passez à une formule supérieure pour en créer plus.|{plan} erlaubt {count} eigene Begleitungen. Mit einem Upgrade sind mehr möglich.|{plan} permite {count} acompañantes personalizados. Mejora el plan para crear más.|{plan} staat {count} eigen maatjes toe. Upgrade voor meer.
 專注力|Focus|專注力|Attention|Aufmerksamkeit|Atención|Aandacht
 你自訂嘅陪伴角色。|Your custom companion.|你的自定義陪伴角色。|Votre compagnon personnalisé.|Deine eigene Begleitung.|Tu acompañante personalizado.|Je eigen maatje.
+AI 正在準備回覆…|AI is preparing a reply…|AI 正在準備回覆…|L’IA prépare une réponse…|Die KI bereitet eine Antwort vor…|La IA está preparando una respuesta…|De AI bereidt een antwoord voor…
+對話記錄|Conversation history|對話記錄|Historique de conversation|Gesprächsverlauf|Historial de conversación|Gespreksgeschiedenis
 `.trim().split('\n').map(row => row.split('|'));

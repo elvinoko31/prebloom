@@ -124,6 +124,11 @@
   window.prebloomI18n = { t: text, detect, get locale() { return locale; }, get preference() { return preference; } };
   apply();
   // Translate only our known UI copy. No network translation and no user-text rewriting.
-  const observer = new MutationObserver(() => { render(); });
+  const observer = new MutationObserver(mutations => {
+    if (mutations.some(mutation => {
+      const element = mutation.target.nodeType === 1 ? mutation.target : mutation.target.parentElement;
+      return element && !element.closest(skip);
+    })) render();
+  });
   observer.observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'alt', 'title'] });
 })();
