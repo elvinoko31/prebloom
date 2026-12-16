@@ -1,5 +1,66 @@
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { font-size: 16px; }
+html { color-scheme: light; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f1f5f8;
+  --muted: #bcc8d2;
+  --cream: #141b22;
+  --card: #202b35;
+  --coral: #ffbaa5;
+  --line: #667786;
+  --shadow: 0 14px 40px rgba(0, 0, 0, .22);
+}
+[data-theme="dark"] body { background: #141b22; color: var(--ink); }
+[data-theme="dark"] .panel,
+[data-theme="dark"] .role-card,
+[data-theme="dark"] .tool-card,
+[data-theme="dark"] .mood-card,
+[data-theme="dark"] .modal-card,
+[data-theme="dark"] .chat-window,
+[data-theme="dark"] .chat-header,
+[data-theme="dark"] .chat-input,
+[data-theme="dark"] .message.ai,
+[data-theme="dark"] .plan-option,
+[data-theme="dark"] .identity-item,
+[data-theme="dark"] .result-card,
+[data-theme="dark"] .question-option { background: #202b35; color: var(--ink); border-color: var(--line); }
+[data-theme="dark"] .web-nav a,
+[data-theme="dark"] .web-nav button,
+[data-theme="dark"] .outline-button,
+[data-theme="dark"] .reminder-button,
+[data-theme="dark"] .modal-card input,
+[data-theme="dark"] .modal-card textarea,
+[data-theme="dark"] .modal-card select,
+[data-theme="dark"] .chat-input input { background: #18222c; color: var(--ink); border-color: var(--line); }
+[data-theme="dark"] .modal-card label { color: var(--ink); }
+[data-theme="dark"] .notice-box,
+[data-theme="dark"] .message.user { background: #263e43; color: #e4f2ee; border-color: #789b98; }
+[data-theme="dark"] .role-tag,
+[data-theme="dark"] .plan-badge,
+[data-theme="dark"] .plan-option.featured { background: #45312e; color: #ffd1bd; border-color: #ad8a7b; }
+[data-theme="dark"] .eyebrow { color: #ffc3ad; }
+[data-theme="dark"] .field-hint,
+[data-theme="dark"] .auth-divider,
+[data-theme="dark"] .chat-header small,
+[data-theme="dark"] .plan-option small { color: var(--muted); }
+[data-theme="dark"] .primary-button,
+[data-theme="dark"] .help-fab,
+[data-theme="dark"] .toast { background: #c4e2dc; color: #172723; }
+[data-theme="dark"] .danger-button { background: #452c32; color: #ffd1cb; border-color: #c38d96; }
+[data-theme="dark"] .web-nav a:hover,
+[data-theme="dark"] .web-nav button:hover,
+[data-theme="dark"] .question-option:hover { background: #354755; }
+[data-theme="dark"] .task,
+[data-theme="dark"] .chat-actions,
+[data-theme="dark"] .chat-header { border-color: var(--line); }
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder { color: #b4c2ce; opacity: 1; }
+[data-theme="dark"] .completed { opacity: 1; color: var(--muted); }
+[data-theme="dark"] :focus-visible { outline-color: #ffe09a; }
+[data-theme="dark"] .modal-overlay,
+[data-theme="dark"] .chat-overlay { background: #000a; }
+#themeToggle { min-height: 44px; }
 .brand-logo { display: block; width: 56px; height: 56px; object-fit: contain; }
 .web-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
 .web-nav a, .web-nav button { color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; font: inherit; cursor: pointer; }
