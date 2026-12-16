@@ -112,7 +112,7 @@ html[data-bold="true"] body, html[data-bold="true"] body * { font-weight: 700 !i
 @media (max-width: 380px) { .size-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .language-setting { display: grid; gap: 10px; text-align: left; line-height: 1.6; }
 .brand { flex-wrap: nowrap; white-space: nowrap; gap: clamp(6px, 1.8vw, 10px); min-width: 0; }
-.brand .brand-logo { width: clamp(32px, 11vw, 56px); height: auto; aspect-ratio: 1; flex-shrink: 0; }
+.brand .brand-logo { width: clamp(32px, 11vw, 48px); height: auto; aspect-ratio: 1; flex-shrink: 0; }
 .brand-name-zh { font-size: clamp(1rem, 4.5vw, 1.125rem); letter-spacing: .04em; }
 .brand-name-en { font-size: clamp(1rem, 5vw, 1.3125rem); }
 .role-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -122,3 +122,6 @@ html[data-bold="true"] body, html[data-bold="true"] body * { font-weight: 700 !i
 .language-select { width: 100%; min-height: 48px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font: inherit; }
 .entry-language { margin-bottom: 18px; }
 [data-theme="dark"] .language-select { background: #18222c; color: var(--ink); }
+.app-shell { padding-top: 14px; }
+.topbar { margin-bottom: 14px; }
+@media (max-width: 700px) { .app-shell { padding-top: 8px; } .topbar { margin-bottom: 12px; } }
