@@ -30,14 +30,13 @@
     <link rel="icon" type="image/png" href="prebloom-logo.png" />
     <link rel="apple-touch-icon" href="prebloom-logo.png" />
     <meta name="theme-color" content="#fffaf3" />
-    <script src="app.js?v=8" defer></script>
+    <script src="app.js?v=9" defer></script>
   </head>
   <body>
     <div class="modal-overlay" id="welcomeModal" aria-hidden="true"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="section-heading"><div><p class="eyebrow">Welcome to PreBloom</p><h2 id="welcomeTitle">開始之前，先了解三件事</h2></div></div><div class="notice-box"><p><strong>1. PreBloom 係 AI 陪伴工具</strong><br />佢唔係真人、醫生、心理治療師，亦唔會取代真實人際關係或專業支援。</p><p><strong>2. 對話記錄會點處理</strong><br />Personal Alpha 會保存在你嘅瀏覽器本地。正式版本會另行清楚說明保存、分析、刪除及訓練用途。</p><p><strong>3. 危機情況</strong><br />如果你有即時危險，請聯絡當地緊急服務、可信任嘅人或 PreBloom 認證支援資源。</p></div><label class="check-line"><input type="checkbox" id="welcomeAgree" /> 我明白以上定位及安全界線</label><div class="modal-actions"><button class="primary-button" id="welcomeContinue" disabled>開始使用</button></div></section></div>
     <main class="app-shell">
       <header class="topbar">
         <div class="brand"><img class="brand-logo" src="prebloom-logo.png" width="56" height="56" alt="PreBloom 蓮花花苞標誌" /><span>PreBloom</span></div>
-        <div class="topbar-actions"><button class="ghost-button" id="accountBtn">註冊／登入</button></div>
       </header>
 
       <div id="homeView" class="app-view">
@@ -88,7 +87,7 @@
       <section id="personalView" class="app-view" hidden aria-labelledby="personalTitle">
         <p class="eyebrow">Your own space</p><h1 id="personalTitle" tabindex="-1">個人中心</h1>
         <p class="muted">管理你嘅帳戶、個人化資料同私隱選擇。</p>
-        <div class="settings-card panel personal-links"><button class="outline-button plan-badge" type="button" id="planBtn" aria-haspopup="dialog">Basic｜基本版</button><button class="outline-button" type="button" id="personalAccount">帳戶與登入方式</button><button class="outline-button" type="button" id="personalProfile">個人化資料</button><button class="outline-button" type="button" id="personalAccess">進階個人化與支援需要</button><button class="outline-button" type="button" id="privacyBtn" aria-haspopup="dialog">私隱設定</button></div>
+        <div class="settings-card panel personal-links"><button class="outline-button plan-badge" type="button" id="planBtn" aria-haspopup="dialog">Basic｜基本版</button><button class="outline-button" type="button" id="accountBtn" aria-haspopup="dialog">帳戶與登入方式（示範）</button><button class="outline-button" type="button" id="personalProfile">個人化資料</button><button class="outline-button" type="button" id="personalAccess">進階個人化與支援需要</button><button class="outline-button" type="button" id="privacyBtn" aria-haspopup="dialog">私隱設定</button></div>
       </section>
     </main>
 
