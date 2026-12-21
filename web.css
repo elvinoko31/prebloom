@@ -125,3 +125,14 @@ html[data-bold="true"] body, html[data-bold="true"] body * { font-weight: 700 !i
 .app-shell { padding-top: 14px; }
 .topbar { margin-bottom: 14px; }
 @media (max-width: 700px) { .app-shell { padding-top: 8px; } .topbar { margin-bottom: 12px; } }
+
+/* Keep both exits outside the scrolling account content, including at large text sizes. */
+.account-dialog { width: min(520px, 100%); max-height: calc(100dvh - 36px); min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: #fffaf3; color: var(--ink); border: 1px solid var(--line); border-radius: 25px; box-shadow: 0 25px 80px #27343b55; }
+.account-dialog-toolbar, .account-dialog-footer { flex-shrink: 0; padding: 12px 18px; }
+.account-dialog-toolbar { display: flex; justify-content: flex-end; border-bottom: 1px solid var(--line); }
+.account-dialog-toolbar button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font: inherit; }
+.account-dialog .modal-card { width: 100%; min-height: 0; max-height: none; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 0; box-shadow: none; }
+.account-dialog-footer { border-top: 1px solid var(--line); }
+.account-dialog-footer button { width: 100%; min-height: 48px; font: inherit; white-space: normal; }
+.account-dialog button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[data-theme="dark"] .account-dialog { background: #202b35; }

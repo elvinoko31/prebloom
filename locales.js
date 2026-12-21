@@ -1,5 +1,7 @@
 // Product copy only. User messages and personal data never pass through this catalog.
 window.PREBLOOM_TRANSLATIONS = `
+暫不登入，繼續瀏覽|Continue browsing without signing in|暫不登入，繼續瀏覽|Continuer sans se connecter|Ohne Anmeldung weiterstöbern|Seguir explorando sin iniciar sesión|Verder zonder in te loggen
+繼續瀏覽|Continue browsing|繼續瀏覽|Continuer à parcourir|Weiterstöbern|Seguir explorando|Verder verkennen
 語言 / Language|Language|語言|Langue|Sprache|Idioma|Taal
 跟隨裝置語言|Use device language|跟隨設備語言|Langue de l’appareil|Gerätesprache verwenden|Usar idioma del dispositivo|Apparaattaal gebruiken
 預設跟隨裝置語言；你亦可以自行選擇。|Uses your device language by default. You can choose another language.|默認使用設備語言，你也可以自行選擇。|La langue de votre appareil est utilisée par défaut. Vous pouvez en choisir une autre.|Standardmäßig wird die Gerätesprache verwendet. Du kannst eine andere wählen.|Se usa el idioma de tu dispositivo por defecto. Puedes elegir otro.|Standaard wordt je apparaattaal gebruikt. Je kunt een andere taal kiezen.
